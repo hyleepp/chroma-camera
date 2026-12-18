@@ -12,7 +12,8 @@ import java.util.concurrent.*;
 /** On-demand SDR proofs, using the same interpolation as saved JPEGs. */
 final class SampleProofs {
     static final String[] SCENES={"火箭","人像","咖啡","猫咪"};
-    private static final String[] ASSETS={"rocket.jpg","portrait.jpg","coffee.jpg","chelsea.png"};
+    static final int PORTRAIT=1;
+    private static final String[] ASSETS={"rocket.jpg","portrait.png","coffee.jpg","chelsea.png"};
     interface Result {void ready(Bitmap original,Bitmap graded,String error);}
     private final AssetManager assets;
     private final LookLibrary library;
@@ -53,7 +54,11 @@ final class SampleProofs {
     }
     static Bitmap load(AssetManager assets,int scene)throws IOException{
         try(InputStream in=assets.open("proofs/"+ASSETS[scene])){
-            Bitmap bitmap=BitmapFactory.decodeStream(in);
+            // Keep the original watermark and provenance in the APK. Decode the 1536×1024
+            // portrait at 768×512 so grading a proof stays within the other samples' budget.
+            BitmapFactory.Options options=new BitmapFactory.Options();
+            if(scene==PORTRAIT)options.inSampleSize=2;
+            Bitmap bitmap=BitmapFactory.decodeStream(in,null,options);
             if(bitmap==null)throw new IOException("样片无法读取");
             return bitmap;
         }

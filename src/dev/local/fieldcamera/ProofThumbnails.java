@@ -59,7 +59,9 @@ final class ProofThumbnails {
             if(pass==generation && token.equals(key))return;
             release();key=token;pass=generation;
             Bitmap cached=cache.get(key);
-            setScaleType(ScaleType.CENTER_CROP);setImageBitmap(cached);
+            // Preserve the disclosure in the lower right even on narrow tiles.
+            setScaleType(scene==SampleProofs.PORTRAIT?ScaleType.FIT_CENTER:ScaleType.CENTER_CROP);
+            setImageBitmap(cached);
             if(cached!=null || worker.isShutdown())return;
             final int ticket=generation;
             task=new FutureTask<>(()->{

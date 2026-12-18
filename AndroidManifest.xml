@@ -1,0 +1,97 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="dev.local.fieldcamera" android:versionCode="56" android:versionName="@string/app_version">
+    <uses-sdk android:minSdkVersion="30" android:targetSdkVersion="35"/>
+    <uses-permission android:name="android.permission.CAMERA"/>
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC"/>
+    <uses-feature android:name="android.hardware.camera.any" android:required="true"/>
+    <application android:label="@string/app_name" android:theme="@style/CameraTheme" android:icon="@drawable/camera_icon" android:roundIcon="@drawable/camera_icon" android:allowBackup="false" android:extractNativeLibs="true">
+        <activity android:name=".LookActivity" android:exported="false" android:theme="@style/CameraTheme" android:screenOrientation="fullSensor" android:configChanges="orientation|screenSize|screenLayout|keyboardHidden" />
+        <activity android:name=".XmpEditorActivity" android:exported="false" android:theme="@style/CameraTheme" android:screenOrientation="fullSensor" android:configChanges="orientation|screenSize|screenLayout|keyboardHidden" />
+        <activity android:name=".PhotoBookActivity" android:exported="false" android:theme="@style/GalleryTheme" android:screenOrientation="fullSensor"/>
+        <service android:name=".SaveService" android:exported="false" android:foregroundServiceType="dataSync"/>
+        <activity android:name=".CameraActivity" android:launchMode="singleTask" android:screenOrientation="portrait" android:exported="true" android:configChanges="orientation|screenSize|keyboard|keyboardHidden|navigation">
+            <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW"/>
+                <action android:name="android.intent.action.SEND"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <category android:name="android.intent.category.OPENABLE"/>
+                <data android:mimeType="application/rdf+xml"/>
+                <data android:mimeType="application/x-xmp"/>
+                <data android:mimeType="application/x-cube"/>
+                <data android:mimeType="application/cube"/>
+                <data android:mimeType="application/x-lut"/>
+                <data android:mimeType="application/x-iridas-cube"/>
+                <data android:mimeType="text/x-cube"/>
+                <data android:mimeType="application/octet-stream"/>
+                <data android:mimeType="text/plain"/>
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <category android:name="android.intent.category.OPENABLE"/>
+                <data android:scheme="content"/>
+                <data android:scheme="file"/>
+                <data android:host="*"/>
+                <data android:pathSuffix=".xmp"/>
+                <data android:pathPattern=".*\\.xmp"/>
+                <data android:pathSuffix=".XMP"/>
+                <data android:pathSuffix=".cube"/>
+                <data android:pathPattern=".*\\.cube"/>
+                <data android:pathPattern=".*\\..*\\.cube"/>
+                <data android:pathPattern=".*\\..*\\..*\\.cube"/>
+                <data android:pathSuffix=".CUBE"/>
+                <data android:pathPattern=".*\\.CUBE"/>
+                <data android:pathPattern=".*\\..*\\.CUBE"/>
+                <data android:pathPattern=".*\\..*\\..*\\.CUBE"/>
+                <data android:pathSuffix=".Cube"/>
+                <data android:pathPattern=".*\\.Cube"/>
+                <data android:pathPattern=".*\\..*\\.Cube"/>
+                <data android:pathPattern=".*\\..*\\..*\\.Cube"/>
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <category android:name="android.intent.category.OPENABLE"/>
+                <data android:mimeType="*/*"/>
+                <data android:scheme="content"/>
+                <data android:scheme="file"/>
+                <data android:host="*"/>
+                <data android:pathSuffix=".xmp"/>
+                <data android:pathPattern=".*\\.xmp"/>
+                <data android:pathSuffix=".XMP"/>
+                <data android:pathSuffix=".cube"/>
+                <data android:pathPattern=".*\\.cube"/>
+                <data android:pathPattern=".*\\..*\\.cube"/>
+                <data android:pathPattern=".*\\..*\\..*\\.cube"/>
+                <data android:pathSuffix=".CUBE"/>
+                <data android:pathPattern=".*\\.CUBE"/>
+                <data android:pathPattern=".*\\..*\\.CUBE"/>
+                <data android:pathPattern=".*\\..*\\..*\\.CUBE"/>
+                <data android:pathSuffix=".Cube"/>
+                <data android:pathPattern=".*\\.Cube"/>
+                <data android:pathPattern=".*\\..*\\.Cube"/>
+                <data android:pathPattern=".*\\..*\\..*\\.Cube"/>
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <category android:name="android.intent.category.OPENABLE"/>
+                <data android:scheme="content"/>
+                <data android:host="com.tencent.mm.external.fileprovider"/>
+                <data android:host="com.tencent.mm.fileprovider"/>
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <category android:name="android.intent.category.OPENABLE"/>
+                <data android:mimeType="application/unknown"/>
+                <data android:mimeType="application/x-unknown"/>
+                <data android:mimeType="binary/octet-stream"/>
+                <data android:scheme="content"/>
+                <data android:host="com.tencent.mm.external.fileprovider"/>
+                <data android:host="com.tencent.mm.fileprovider"/>
+            </intent-filter>
+        </activity>
+    </application>
+</manifest>

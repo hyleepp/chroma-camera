@@ -1,0 +1,14 @@
+* text=auto
+*.sh text eol=lf
+*.py text eol=lf
+*.java text eol=lf
+*.aar binary
+*.otf binary
+*.ttf binary
+*.tar.gz binary
+*.tflite binary
+*.jpg binary
+*.png binary
+# Preserve the exact bytes of bundled notices and reference assets.
+/assets/** -text
+/assets/licenses/** -whitespace

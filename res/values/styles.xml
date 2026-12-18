@@ -1,0 +1,39 @@
+<resources>
+  <style name="CameraTheme" parent="android:style/Theme.Material.NoActionBar">
+    <item name="android:fontFamily">@font/interface_text</item>
+    <item name="android:colorAccent">#FF5143</item>
+    <item name="android:windowBackground">#000000</item>
+    <item name="android:statusBarColor">#000000</item>
+    <item name="android:navigationBarColor">#000000</item>
+    <item name="android:windowLightStatusBar">false</item>
+    <item name="android:alertDialogTheme">@style/CameraDialog</item>
+  </style>
+  <style name="CameraDialog" parent="android:style/Theme.Material.Dialog.Alert">
+    <item name="android:colorAccent">#FF5143</item>
+    <item name="android:fontFamily">@font/interface_text</item>
+    <item name="android:windowTitleStyle">@style/ChromaDialogTitle</item>
+    <item name="android:textAppearanceMedium">@style/ChromaDialogBody</item>
+    <item name="android:colorBackgroundFloating">#17191B</item>
+    <item name="android:textColorPrimary">#F4F1EB</item>
+    <item name="android:textColorSecondary">#AFB1B1</item>
+  </style>
+  <style name="ChromaDialogTitle">
+    <item name="android:textAppearance">@android:style/TextAppearance.Material.Title</item>
+    <item name="android:fontFamily">@font/folio_text</item>
+    <item name="android:textSize">22sp</item>
+    <item name="android:textColor">#F4F1EB</item>
+    <item name="android:letterSpacing">0.02</item>
+    <item name="android:maxLines">2</item>
+  </style>
+  <style name="ChromaDialogBody" parent="@android:style/TextAppearance.Material.Medium">
+    <item name="android:fontFamily">@font/interface_text</item>
+    <item name="android:textSize">16sp</item>
+  </style>
+  <style name="GalleryTheme" parent="android:style/Theme.Material.NoActionBar">
+    <item name="android:windowBackground">#000000</item>
+    <item name="android:statusBarColor">#000000</item>
+    <item name="android:navigationBarColor">#000000</item>
+    <item name="android:windowLightStatusBar">false</item>
+    <item name="android:windowLightNavigationBar">false</item>
+  </style>
+</resources>

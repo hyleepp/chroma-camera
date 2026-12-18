@@ -1,0 +1,12 @@
+Chroma uses the following unmodified Android libraries and model for on-device subject detection.
+The Apache License 2.0 and accompanying notices are included in litert.txt.
+
+EfficientDet Lite0 V1, TensorFlow, Apache License 2.0
+https://storage.googleapis.com/download.tensorflow.org/models/tflite/task_library/object_detection/android/lite-model_efficientdet_lite0_detection_metadata_1.tflite
+SHA256 2e04c53bfeac0ac2a30c057c7e2a777594ce39baaac35a92f74fb1e8c4fc4e0b
+
+Google AI Edge LiteRT for Android 1.4.1, Apache License 2.0
+https://dl.google.com/dl/android/maven2/com/google/ai/edge/litert/litert/1.4.1/litert-1.4.1.aar
+SHA256 815ef39f7d40f579adda1c7bcb7ce090685fb286777ffd8283f33202f67da1b4
+https://dl.google.com/dl/android/maven2/com/google/ai/edge/litert/litert-api/1.4.1/litert-api-1.4.1.aar
+SHA256 ce5f6cc1924f0b9eb0fc339e0d3a3e6c9d041b9deb5e99f800fd6a42150f1875

@@ -1,0 +1,11 @@
+Coffee cup — Rachel Michetti, courtesy of Pikolo Espresso Bar. CC0.
+https://scikit-image.org/docs/stable/api/skimage.data.html#skimage.data.coffee
+
+Portrait of Eileen Collins — NASA. U.S. government work.
+https://scikit-image.org/docs/stable/api/skimage.data.html#skimage.data.astronaut
+
+Mountain lake — Luca Bravo / Unsplash. Unsplash License.
+https://images.unsplash.com/photo-1470770841072-f978cf4d019e
+https://unsplash.com/license
+
+The reference photographs are bundled locally as resized SDR JPEGs.

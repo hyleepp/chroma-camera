@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name" translatable="false">Chroma</string>
+    <string name="app_version" translatable="false">0.56</string>
+</resources>

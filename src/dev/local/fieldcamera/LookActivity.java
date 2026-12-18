@@ -11,7 +11,6 @@ import android.text.*;
 import android.view.*;
 import android.view.inputmethod.*;
 import android.widget.*;
-import java.io.File;
 import java.util.concurrent.*;
 
 /** Offline proof sheet. CameraActivity relinquishes the camera while this page is visible. */
@@ -26,13 +25,13 @@ public final class LookActivity extends Activity {
     private SharedPreferences prefs;
     private LookLibrary library;
     private SampleProofs proofs;
-    private File[] files;
+    private String[] files;
     private int scene;
     private String selected;
     private boolean managing,live,compare,started,pendingFile,ready;
     private Bitmap original,graded;
     private ImageView photo;
-    private TextView notice,apply,manage,compareButton,empty,add,count;
+    private TextView notice,apply,manage,compareButton,restore,add,count;
     private final TextView[] tabs=new TextView[SampleProofs.SCENES.length];
     private GridView list;
     private int tileHeight;
@@ -113,9 +112,9 @@ public final class LookActivity extends Activity {
         for(int i=0;i<tabs.length;i++){
             final int slot=i;tabs[i]=button(SampleProofs.SCENES[i],false);
             tabs[i].setPadding(0,0,0,0);tabs[i].setContentDescription(SampleProofs.SCENES[i]+"样片");
-            tabs[i].setOnClickListener(v->{if(scene!=slot){scene=slot;compare=false;rows.notifyDataSetChanged();requestProof();}});selectors.addView(tabs[i],dp(50),dp(48));
+            tabs[i].setOnClickListener(v->{if(scene!=slot){scene=slot;compare=false;rows.notifyDataSetChanged();requestProof();}});fill(selectors,tabs[i]);
         }
-        fill(selectors,new View(this));compareButton=button("看原图",false);
+        compareButton=button("看原图",false);
         compareButton.setBackground(CameraStyle.outline(compareButton,7));compareButton.setPadding(dp(10),0,dp(10),0);
         CameraStyle.compare(compareButton,false);compareButton.setTextSize(13);
         compareButton.setContentDescription("对比原图");compareButton.setOnClickListener(v->{compare=!compare;showPhoto();});
@@ -154,7 +153,7 @@ public final class LookActivity extends Activity {
         list.setRecyclerListener(v->{if(v instanceof LookItem)((LookItem)v).proof.release();});
         rows=new BaseAdapter(){
             public int getCount(){return files==null?1:files.length+1;}
-            public String getItem(int i){return i==0?"":files[i-1].getName();}
+            public String getItem(int i){return i==0?"":files[i-1];}
             public long getItemId(int i){return i;}
             public int getViewTypeCount(){return 2;}
             public int getItemViewType(int i){return managing?1:0;}
@@ -164,8 +163,11 @@ public final class LookActivity extends Activity {
             }
         };
         list.setAdapter(rows);collection.addView(list,new LinearLayout.LayoutParams(-1,0,1));
-        empty=label("导入 XMP 或 CUBE，在样片上试色",14,MUTED);empty.setGravity(Gravity.CENTER);
-        collection.addView(empty,-1,dp(44));
+        restore=button("恢复示例预设",false);
+        restore.setOnClickListener(v->{
+            library.restoreExamples();refreshList();revealSelected();
+        });
+        collection.addView(restore,-1,dp(48));
         line(root);LinearLayout foot=horizontal();foot.setBackgroundColor(CameraStyle.BLACK_KEY);foot.setPadding(dp(16),0,dp(16),0);root.addView(foot,-1,dp(64));
         Switch preview=new Switch(this);preview.setText("取景实时预览");preview.setTextSize(14);preview.setTextColor(INK);
         CameraStyle.toggle(preview,true);preview.setChecked(live);preview.setOnCheckedChangeListener((v,on)->live=on);
@@ -185,7 +187,7 @@ public final class LookActivity extends Activity {
     private void refreshList(){
         files=library.sorted();
         if(!selected.isEmpty()){
-            boolean exists=false;for(File f:files)if(selected.equals(f.getName())){exists=true;break;}
+            boolean exists=false;for(String id:files)if(selected.equals(id)){exists=true;break;}
             if(!exists)selected="";
         }
         if(files.length==0)managing=false;
@@ -202,7 +204,8 @@ public final class LookActivity extends Activity {
         int columns=Math.min(6,Math.max(2,(width-18)/96));
         list.setNumColumns(managing?1:columns);
         updateSelection();
-        empty.setVisibility(files.length==0?View.VISIBLE:View.GONE);
+        restore.setVisibility((managing||files.length==0)&&library.missingExamples()?View.VISIBLE:View.GONE);
+        restore.setEnabled(!pendingFile);
         add.setEnabled(!pendingFile);list.setEnabled(!pendingFile);manage.setEnabled(!pendingFile);updateApply();
     }
     private void updateSelection(){
@@ -213,13 +216,13 @@ public final class LookActivity extends Activity {
         String detail=selected.isEmpty()?"相机原始色彩":xmp?"XMP  ·  "+pipeline+(library.edited(selected)?"  ·  已调整":""):
                 edge<0?"CUBE":edge==0?"1D CUBE":"3D CUBE  ·  "+edge+"³";
         selection.setText(managing?"管理滤镜":display);
-        selectionInfo.setText(managing?"重命名或删除已导入的预设":detail);
+        selectionInfo.setText(managing?"重命名或删除预设":(library.example(selected)?"示例  ·  ":"")+detail);
         adjust.setVisibility(!managing&&xmp?View.VISIBLE:View.GONE);
         adjust.setEnabled(!pendingFile);adjust.setContentDescription("调整 "+display);
     }
     private int selectionPosition(){
         if(files!=null && !selected.isEmpty())
-            for(int i=0;i<files.length;i++)if(files[i].getName().equals(selected))return i+1;
+            for(int i=0;i<files.length;i++)if(files[i].equals(selected))return i+1;
         return 0;
     }
     private void revealSelected(){
@@ -353,7 +356,8 @@ public final class LookActivity extends Activity {
         String display=library.name(id);
         LinearLayout form=form("删除滤镜？");
         TextView message=label("",16,INK);message.setSingleLine(false);
-        message.setText("从 "+getString(R.string.app_name)+" 移除「"+display+"」。"+(id.equals(prefs.getString("lut",""))?"删除后将切回原色。":"")+"原始文件会保留。");
+        String consequence=library.example(id)?"可恢复示例原版，自定义调整和名称会清除。":"原始文件会保留。";
+        message.setText("从 "+getString(R.string.app_name)+" 移除「"+display+"」。"+(id.equals(prefs.getString("lut",""))?"删除后将切回原色。":"")+consequence);
         message.setEllipsize(null);message.setLineSpacing(dp(2),1);
         ScrollView body=new ScrollView(LookActivity.this);body.addView(message);form.addView(body,new LinearLayout.LayoutParams(-1,-2,1));
         LinearLayout actions=formActions(form);

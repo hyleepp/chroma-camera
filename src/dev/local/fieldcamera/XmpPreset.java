@@ -17,6 +17,17 @@ final class XmpPreset {
             "ColorGradeMidtoneHue","ColorGradeMidtoneSat","ColorGradeMidtoneLum","SplitToningHighlightHue","SplitToningHighlightSaturation",
             "ColorGradeHighlightLum","ColorGradeGlobalHue","ColorGradeGlobalSat","ColorGradeGlobalLum","SplitToningBalance","ColorGradeBlending"};
     private static final String[] FINISH={"PostCropVignetteAmount","PostCropVignetteMidpoint","PostCropVignetteFeather","GrainAmount","GrainSize","GrainFrequency"};
+    // Some community presets use the panel names instead of Camera Raw's storage names.
+    // Keep the canonical field authoritative regardless of XML attribute order.
+    static final Map<String,String> ALIASES=new HashMap<>();
+    static {
+        ALIASES.put("ColorGradeShadowHue","SplitToningShadowHue");
+        ALIASES.put("ColorGradeShadowSat","SplitToningShadowSaturation");
+        ALIASES.put("ColorGradeHighlightHue","SplitToningHighlightHue");
+        ALIASES.put("ColorGradeHighlightSat","SplitToningHighlightSaturation");
+        ALIASES.put("ColorGradeBalance","SplitToningBalance");
+        ALIASES.put("GrainRoughness","GrainFrequency");
+    }
     static final int LIMIT=2*1024*1024, EDGE=33;
     // Preserve the six spatial field IDs 46..51. Only LUT fields go to Recipe.
     static final int REFINE=52, FIELD_COUNT=REFINE+1, PARAM_COUNT=47;
@@ -116,15 +127,18 @@ final class XmpPreset {
             if(!Float.isFinite(n) || Math.abs(n)>(i==0?5:100))throw new IOException(key+" 超出支持范围");
             parameters[i]=n;source.fields.set(i);understood++;return;
         }
-        int tone=Arrays.asList(TONING).indexOf(key);
+        String canonical=ALIASES.getOrDefault(key,key);
+        int tone=Arrays.asList(TONING).indexOf(canonical);
         if(tone>=0){
+            if(!canonical.equals(key)&&source.fields.get(32+tone))return;
             float n=Float.parseFloat(value);boolean hue=tone<12 && tone%3==0;
             float min=tone==12 || tone<12 && tone%3==2?-100:0;
             if(!Float.isFinite(n) || n<min || n>(hue?360:100))throw new IOException(key+" 超出支持范围");
             parameters[32+tone]=n;source.fields.set(32+tone);understood++;return;
         }
-        int f=Arrays.asList(FINISH).indexOf(key);
+        int f=Arrays.asList(FINISH).indexOf(canonical);
         if(f>=0){
+            if(!canonical.equals(key)&&source.fields.get(46+f))return;
             float n=Float.parseFloat(value);
             if(!Float.isFinite(n) || n<(f==0?-100:0) || n>100)throw new IOException(key+" 超出支持范围");
             finish[f]=n;source.fields.set(46+f);if(f==0 || f==3)understood++;return;

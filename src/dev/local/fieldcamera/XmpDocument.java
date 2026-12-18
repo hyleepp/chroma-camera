@@ -14,18 +14,14 @@ import static dev.local.fieldcamera.XmpPreset.*;
 final class XmpDocument {
     private static String number(float f){return f==(int)f?Integer.toString((int)f):Float.toString(f);}
 
-    static XmpPreset read(File file)throws IOException{
-        try(InputStream in=new BufferedInputStream(new FileInputStream(file))){return XmpPreset.read(in);}
-    }
-    static byte[] write(File original,XmpPreset source,XmpPreset draft,String exportName)throws IOException{
+    static byte[] write(InputStream original,XmpPreset source,XmpPreset draft,String exportName,String notice)throws IOException{
         // The immutable source has already passed XmpPreset.read (including the DTD ban).
         try{
             DocumentBuilderFactory factory=DocumentBuilderFactory.newInstance();
             factory.setNamespaceAware(true);factory.setExpandEntityReferences(false);
             DocumentBuilder builder=factory.newDocumentBuilder();
             builder.setEntityResolver((system,uri)->{throw new SAXException("XMP 含外部引用");});
-            Document doc;
-            try(InputStream in=new FileInputStream(original)){doc=builder.parse(in);}
+            Document doc=builder.parse(original);
             if(doc.getDoctype()!=null)throw new IOException("XMP 含 DTD");
             NodeList descriptions=doc.getElementsByTagNameNS(RDF,"Description");
             ArrayList<Element> global=new ArrayList<>();
@@ -38,6 +34,7 @@ final class XmpDocument {
             Element target=global.get(0);
             for(Element d:global)if(d.hasAttributeNS(CRS,"ProcessVersion")||d.hasAttributeNS(CRS,"PresetType")){target=d;break;}
             if(exportName!=null){
+                if(notice!=null)doc.insertBefore(doc.createComment(notice),doc.getDocumentElement());
                 // Export a separate preset identity, leaving both the library and the original untouched.
                 remove(global,"UUID");remove(global,"Name");
                 target.setAttributeNS(CRS,"crs:UUID",UUID.randomUUID().toString().replace("-","").toUpperCase(Locale.ROOT));
@@ -56,6 +53,8 @@ final class XmpDocument {
             }
             for(int i=0;i<FIELD_COUNT;i++)if(draft.value(i)!=source.value(i)){
                 remove(global,field(i));
+                for(Map.Entry<String,String> alias:ALIASES.entrySet())
+                    if(alias.getValue().equals(field(i)))remove(global,alias.getKey());
                 target.setAttributeNS(CRS,"crs:"+field(i),number(draft.value(i)));
             }
             for(int c=0;c<4;c++)if(!Arrays.equals(source.knots[c],draft.knots[c])){

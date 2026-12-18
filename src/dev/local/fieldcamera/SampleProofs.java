@@ -11,8 +11,8 @@ import java.util.concurrent.*;
 
 /** On-demand SDR proofs, using the same interpolation as saved JPEGs. */
 final class SampleProofs {
-    static final String[] SCENES={"风景","人像","静物"};
-    private static final String[] ASSETS={"lake","portrait","coffee"};
+    static final String[] SCENES={"火箭","人像","咖啡","猫咪"};
+    private static final String[] ASSETS={"rocket.jpg","portrait.jpg","coffee.jpg","chelsea.png"};
     interface Result {void ready(Bitmap original,Bitmap graded,String error);}
     private final AssetManager assets;
     private final LookLibrary library;
@@ -36,10 +36,11 @@ final class SampleProofs {
             try{
                 Bitmap original=originals[scene];
                 if(original==null)originals[scene]=original=load(assets,scene);
-                String key=id+"/"+scene;
+                String version=id+"/"+library.revision(id);
+                String key=version+"/"+scene;
                 Bitmap graded=id.isEmpty()?original:proofs.get(key);
                 if(graded==null){
-                    if(!id.equals(cubeId)){cube=library.read(id);cubeId=id;}
+                    if(!version.equals(cubeId)){cube=library.read(id);cubeId=version;}
                     graded=grade(original,cube);
                     proofs.put(key,graded);
                 }
@@ -51,7 +52,7 @@ final class SampleProofs {
         });
     }
     static Bitmap load(AssetManager assets,int scene)throws IOException{
-        try(InputStream in=assets.open("proofs/"+ASSETS[scene]+".jpg")){
+        try(InputStream in=assets.open("proofs/"+ASSETS[scene])){
             Bitmap bitmap=BitmapFactory.decodeStream(in);
             if(bitmap==null)throw new IOException("样片无法读取");
             return bitmap;

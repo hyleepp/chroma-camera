@@ -185,7 +185,7 @@ public final class CameraActivity extends Activity implements CameraEngine.Ui {
     private void restoreLook(){
         String selected=prefs.getString("lut","");
         if(selected.isEmpty())return;
-        if(new File(new File(getFilesDir(),"looks"),selected).isFile())loadLook(selected,null,false);
+        if(lookLibrary.contains(selected))loadLook(selected,null,false);
         else prefs.edit().remove("lut").apply();
     }
     private boolean permitted(){return checkSelfPermission(Manifest.permission.CAMERA)==PackageManager.PERMISSION_GRANTED;}

@@ -1,0 +1,4 @@
+Kodak Gold 200.xmp and Fujifilm Pro 400H.xmp are unmodified community
+film emulations from peva3/EmulsionPresets. MIT license, included in
+EmulsionPresets-MIT.txt. The names describe the simulated film stocks.
+https://github.com/peva3/EmulsionPresets/tree/4312c978a3331ed69f87fd47c98a9c2a3caa2d26/Presets/Color-Negative

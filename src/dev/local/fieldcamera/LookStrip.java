@@ -7,7 +7,6 @@ import android.os.*;
 import android.text.TextUtils;
 import android.view.*;
 import android.widget.*;
-import java.io.File;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.HashSet;
@@ -172,13 +171,13 @@ final class LookStrip extends LinearLayout {
     }
     boolean open(){return getVisibility()==VISIBLE;}
     boolean show(String current){
-        File[] files=library.sorted();
+        String[] files=library.sorted();
         if(files.length==0)return false;
         if(worker==null){thread.start();worker=new Handler(thread.getLooper());}
         selected=0;addTile("");
-        for(File file:files){
-            if(current.equals(file.getName()))selected=tiles.size();
-            addTile(file.getName());
+        for(String id:files){
+            if(current.equals(id))selected=tiles.size();
+            addTile(id);
         }
         tiles.get(selected).mark(true);setVisibility(VISIBLE);
         rail.post(()->{if(open())rail.scrollTo(step*selected,0);});

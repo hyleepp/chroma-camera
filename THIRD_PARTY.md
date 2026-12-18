@@ -11,10 +11,17 @@ The root Apache-2.0 license applies to original Chroma code. The following compo
 | Chroma Interface and Chroma Scale | [Renamed subsets](res/font) derived from IBM Plex | [SIL Open Font License 1.1](assets/licenses/OFL-IBMPlex.txt), [IBM Plex](https://github.com/IBM/plex) |
 | Chroma Folio | [Renamed subset](res/font/folio_text.otf) derived from Source Han Serif | [SIL Open Font License 1.1](assets/licenses/OFL-SourceHanSerif.txt), [Source Han Serif](https://github.com/adobe-fonts/source-han-serif) |
 
-The [reference photographs](assets/licenses/sample-photographs.txt) in the filter library are local SDR JPEGs. The README montage uses the lake and coffee images in a simulated viewfinder and shows a framed render of the lake.
+## Example presets and test images
 
-- Mountain lake by Luca Bravo, [image](https://images.unsplash.com/photo-1470770841072-f978cf4d019e) via Unsplash, [Unsplash License](https://unsplash.com/license).
-- Coffee cup by Rachel Michetti, courtesy of Pikolo Espresso Bar, [scikit-image coffee](https://scikit-image.org/docs/stable/api/skimage.data.html#skimage.data.coffee), CC0.
-- Portrait of Eileen Collins, NASA, [scikit-image astronaut](https://scikit-image.org/docs/stable/api/skimage.data.html#skimage.data.astronaut), U.S. government work.
+[Kodak Gold 200](assets/examples/Kodak%20Gold%20200.xmp) and [Fujifilm Pro 400H](assets/examples/Fujifilm%20Pro%20400H.xmp) are unmodified film simulations from [peva3/EmulsionPresets](https://github.com/peva3/EmulsionPresets/tree/4312c978a3331ed69f87fd47c98a9c2a3caa2d26/Presets/Color-Negative), © 2026 peva3. The [MIT license](assets/licenses/EmulsionPresets-MIT.txt) is included in the APK and in XMP copies exported from these examples. The presets are independent interpretations of the named films. Chroma applies supported adjustments locally, without Adobe profiles or vendor sharpening.
 
-The model, AARs and LibRaw archive are pinned by [SHA-256](third_party/SHA256SUMS). They are distributed here so builds can run offline after the SDK and NDK have been installed. Imported creative presets and user photographs are not included.
+The four [sample images](assets/licenses/sample-photographs.txt) come from [scikit-image](https://scikit-image.org/docs/stable/api/skimage.data.html). The README shows the rocket in a simulated viewfinder, a graded coffee image in the filter library and Chelsea in the editor.
+
+| File | Source and credit | Terms |
+| --- | --- | --- |
+| [rocket.jpg](assets/proofs/rocket.jpg) | [Falcon 9 with DSCOVR](https://scikit-image.org/docs/stable/api/skimage.data.html#skimage.data.rocket), SpaceX | Public domain |
+| [portrait.jpg](assets/proofs/portrait.jpg) | [Astronaut Eileen Collins](https://scikit-image.org/docs/stable/api/skimage.data.html#skimage.data.astronaut), NASA | Public domain |
+| [coffee.jpg](assets/proofs/coffee.jpg) | [Coffee](https://scikit-image.org/docs/stable/api/skimage.data.html#skimage.data.coffee), Rachel Michetti, courtesy of Pikolo Espresso Bar | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| [chelsea.png](assets/proofs/chelsea.png) | [Chelsea](https://scikit-image.org/docs/stable/api/skimage.data.html#skimage.data.chelsea), Stefan van der Walt | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
+
+Rocket and Chelsea are byte-identical to the [scikit-image v0.25.2 files](https://github.com/scikit-image/scikit-image/tree/e8a42ba85aaf5fd9322ef9ca51bc21063b22fcae/skimage/data). Astronaut and coffee are SDR JPEG versions. The [SHA-256 manifest](third_party/SHA256SUMS) pins these images, both example XMPs, the model, AARs and LibRaw archive. The build works offline with the SDK and NDK installed. User photographs and private presets are excluded.

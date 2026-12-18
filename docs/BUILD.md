@@ -1,6 +1,6 @@
 # Build Chroma
 
-The development APK and the unsigned release APK use the same Java sources, native code and assets. No Gradle installation or production signing key is needed. The shell scripts target macOS and x86-64 Linux. Version 0.56 was checked on macOS with JDK 17, Android SDK 35, Build Tools 35.0.0 and NDK r27d.
+The development APK and the unsigned release APK use the same Java sources, native code and assets. No Gradle installation or production signing key is needed. The shell scripts target macOS and x86-64 Linux. Version 0.57 was checked on macOS with JDK 17, Android SDK 35, Build Tools 35.0.0 and NDK r27d.
 
 ## Toolchain
 
@@ -12,7 +12,7 @@ Install JDK 17, Python 3.9 or later, Bash, zip, unzip, and the Android SDK comma
 export PATH="$JAVA_HOME/bin:$ANDROID_HOME/platform-tools:$ANDROID_HOME/build-tools/35.0.0:$PATH"
 ```
 
-The default NDK directory is `$ANDROID_HOME/ndk/27.3.13750724`. For a standalone r27d installation set `ANDROID_NDK_HOME`. The checked-in model, AARs and LibRaw source archive are verified before compilation. The build does not fetch dependencies.
+The default NDK directory is `$ANDROID_HOME/ndk/27.3.13750724`. For a standalone r27d installation set `ANDROID_NDK_HOME`. Before compilation the build verifies the model, AARs, LibRaw source archive, sample images and XMP examples against third_party/SHA256SUMS. The build does not fetch dependencies.
 
 ## Local development
 
@@ -33,16 +33,16 @@ The LUT test checks 30,000 channel permutations, domain clipping, combined 1D an
 
 ```sh
 ./build.sh unsigned
-curl -fLO https://github.com/hyleepp/chroma-camera/releases/download/v0.56/Chroma-0.56.apk
-curl -fLO https://github.com/hyleepp/chroma-camera/releases/download/v0.56/SHA256SUMS
+curl -fLO https://github.com/hyleepp/chroma-camera/releases/download/v0.57/Chroma-0.57.apk
+curl -fLO https://github.com/hyleepp/chroma-camera/releases/download/v0.57/SHA256SUMS
 shasum -a 256 -c SHA256SUMS
-apksigner verify --verbose --print-certs Chroma-0.56.apk
-python3 tests/compare_apk.py build/unsigned/Chroma-unsigned.apk Chroma-0.56.apk
+apksigner verify --verbose --print-certs Chroma-0.57.apk
+python3 tests/compare_apk.py build/unsigned/Chroma-unsigned.apk Chroma-0.57.apk
 ```
 
-On Linux, `sha256sum -c SHA256SUMS` can replace the shasum command. For this comparison use the source at Git tag `v0.56`. The unsigned build keeps the release package ID `dev.local.fieldcamera`. Its contents can be compared without publishing the private signing key.
+On Linux, `sha256sum -c SHA256SUMS` can replace the shasum command. For this comparison use the source at Git tag `v0.57`. The unsigned build keeps the release package ID `dev.local.fieldcamera`. Its contents can be compared without publishing the private signing key.
 
-The 0.56 signer certificate SHA-256 is `8232312f794ff248a00e9d247512e766744f64ec709e44def08fb91ff8cba245`. The original local certificate identifies itself as `CN=Ring Probe Local Build`.
+The 0.57 signer certificate SHA-256 is `8232312f794ff248a00e9d247512e766744f64ec709e44def08fb91ff8cba245`. The original local certificate identifies itself as `CN=Ring Probe Local Build`.
 
 The comparison script checks the names and uncompressed bytes of payload files. It skips JAR signature records, APK signing blocks and container metadata. Verify the downloaded APK's signature and digest separately. A different compiler, SDK or host can change native libraries or resource ordering. See [Android APK signing](https://developer.android.com/tools/apksigner).
 

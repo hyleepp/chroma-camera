@@ -25,5 +25,7 @@ __pycache__/
 .codex*
 *.dng
 *.xmp
+!/assets/examples/Kodak Gold 200.xmp
+!/assets/examples/Fujifilm Pro 400H.xmp
 *.cube
 *.log

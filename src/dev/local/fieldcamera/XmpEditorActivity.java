@@ -34,12 +34,12 @@ public final class XmpEditorActivity extends Activity {
     private int panel,scene,band,channel,zone;
     private LinearLayout controls;
     private ScrollView scroll;
-    private final TextView[] tabs=new TextView[PANELS.length],scenes=new TextView[3];
+    private final TextView[] tabs=new TextView[PANELS.length],scenes=new TextView[SampleProofs.SCENES.length];
     private ImageView photo;
     private ImageButton back;
     private TextView save,inspect,compare,undoButton,redoButton,reset,export,notice,curveHint,remove;
     private Bitmap original,graded;
-    private final Bitmap[] samples=new Bitmap[3],small=new Bitmap[3];
+    private final Bitmap[] samples=new Bitmap[scenes.length],small=new Bitmap[scenes.length];
     private boolean comparing,busy,started,activeRender,needsRender;
     private int request;
     private long nextDrag;
@@ -315,9 +315,10 @@ public final class XmpEditorActivity extends Activity {
                 original=graded=null;note("正在生成试片…");changed();
             });
             b.setContentDescription(SampleProofs.SCENES[i]+"样片");CameraStyle.tab(b,i==scene);
-            scenes[i]=b;samplesBar.addView(b,dp(50),-1);
+            b.setPadding(0,0,0,0);
+            scenes[i]=b;fill(samplesBar,b);
         }
-        fill(samplesBar,new View(this));compare=button("看原图",()->{comparing=!comparing;display();});
+        compare=button("看原图",()->{comparing=!comparing;display();});
         compare.setBackground(CameraStyle.outline(compare,7));compare.setPadding(dp(10),0,dp(10),0);
         CameraStyle.compare(compare,false);compare.setTextSize(13);samplesBar.addView(compare,-2,-1);
         line(side);

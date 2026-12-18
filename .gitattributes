@@ -12,3 +12,4 @@
 # Preserve the exact bytes of bundled notices and reference assets.
 /assets/** -text
 /assets/licenses/** -whitespace
+/assets/examples/*.xmp -whitespace
